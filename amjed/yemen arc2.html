@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يمن أرك - المنتجات</title>
+   
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            animation: slideIn 1s ease-in-out forwards;
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+
+        .dashboard-card {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            flex-grow: 1;
+            min-width: 200px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.5s, color 0.5s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(44, 62, 80, 0.2);
+        }
+
+        .dashboard-card h3 {
+            margin-top: 0;
+            color: #3498db;
+        }
+
+        .dashboard-card p {
+            font-size: 2em;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .dashboard-card a {
+            text-decoration: none;
+            color: #ffffff;
+            background-color: #3498db;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+
+        .dashboard-card a:hover {
+            background-color: #2980b9;
+        }
+
+
+        /* Product List Styles */
+        .product-list {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .product {
+            width: 250px;
+            height: 250px;
+            perspective: 1000px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .product:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(245, 166, 35, 0.7);
+        }
+
+        .product-front, .product-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.6s;
+        }
+        
+        .product-front {
+            z-index: 2;
+            transform: rotateY(0deg);
+        }
+        
+        .product-back {
+            background-color: #f5a623;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            transform: rotateY(180deg);
+            z-index: 1;
+        }
+
+        .product:hover .product-front {
+            transform: rotateY(180deg);
+        }
+        
+        .product:hover .product-back {
+            transform: rotateY(0deg);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Services and Button Styles */
+        .services, .navigate-button {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideIn 1s ease-in-out forwards;
+            animation-delay: 1.5s;
+            margin-top: 50px;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: background-color 0.5s, color 0.5s;
+        }
+        
+        .services ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .services li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .services li:last-child {
+            border-bottom: none;
+        }
+        
+        .navigate-button {
+            text-align: center;
+        }
+
+        .navigate-button button {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .navigate-button button:hover {
+            background-color: #d35400;
+        }
+
+        /* زر تبديل الوضع */
+        .toggle-btn {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            z-index: 999;
+            transition: 0.3s;
+        }
+        .toggle-btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* الوضع الليلي */
+        body.night-mode {
+            background-color: #090808;
+            color: #eee;
+        }
+
+        .night-mode .dashboard-card {
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+
+        .night-mode .services, 
+        .night-mode .navigate-button {
+            background-color: #1a1a1a;
+            color: #eee;
+        }
+
+        .night-mode h2 {
+            color: #f5a623;
+        }
+
+        /* Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-btn" onclick="toggleMode()">🌙 / ☀️ تبديل الوضع</button>
+
+    <div class="container">
+        <div class="dashboard">
+            <div class="dashboard-card">
+                <h3>إجمالي المنتجات</h3>
+                <p>4</p>
+            </div>
+            <div class="dashboard-card">
+                <h3>إجمالي الخدمات</h3>
+                <p>4</p>
+            </div>
+            <div class="dashboard-card">
+                <h3>الصفحة الرئيسية</h3>
+                <a href="yemen arc1.html">الانتقال</a>
+            </div>
+        </div>
+
+        <h2>منتجات يمن أرك</h2>
+        <div class="product-list">
+            <div class="product">
+                <div class="product-front">
+                    <img src="RO.jpg" alt="بلاط رخامي فاخر" class="product-image">
+                </div>
+                <div class="product-back">
+                    <p>تفاصيل المنتج: مصنوع من الرخام الطبيعي عالي الجودة.</p>
+                </div>
+            </div>
+
+            <div class="product">
+                <div class="product-front">
+                    <img src="انتر لوك.jpg" alt="انترلوك" class="product-image">
+                </div>
+                <div class="product-back">
+                    <p>تفاصيل المنتج: انترلوك قوي وعالي الجودة للأحواش والأرصفة. السعر للمتر 4000 ريال يمني.</p>
+                </div>
+            </div>
+
+            <div class="product">
+                <div class="product-front">
+                    <img src="12060.jpg" alt="بلاط سيراميك" class="product-image">
+                </div>
+                <div class="product-back">
+                    <p>تفاصيل المنتج: مناسب وقوي للأحواش والأرصفة. السعر للمتر المربع: 4000 ريال يمني.</p>
+                </div>
+            </div>
+
+            <div class="product">
+                <div class="product-front">
+                    <img src="صصص.jpg" alt="رخام صناعي" class="product-image">
+                </div>
+                <div class="product-back">
+                    <p>تفاصيل المنتج: رخام صناعي عالي الجودة.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="services">
+            <h2>خدماتنا</h2>
+            <ul>
+                <li>تصميم داخلي حديث ومبتكر</li>
+                <li>استشارات هندسية متكاملة</li>
+                <li>تركيب البلاط والرخام بأحدث التقنيات</li>
+                <li>توفير أجود أنواع البلاط والرخام</li>
+            </ul>
+        </div>
+
+        <div class="navigate-button">
+            <button onclick="window.location.href='prop.php'">صفحه مشاكل الهندسه المعمارية في اليمن</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleMode() {
+            document.body.classList.toggle("night-mode");
+        }
+    </script>
+</body>
+</html>

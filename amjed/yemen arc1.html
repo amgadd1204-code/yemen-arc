@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يمن أرك - استشارات هندسية</title>
+    <link rel="stylesheet" href="yemen arc.css">
+    <style>
+        /* الوضع الافتراضي (ليلي) */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #090808;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            direction: rtl;
+            transition: background-color 0.5s, color 0.5s;
+        }
+        .container {
+            text-align: center;
+            padding: 50px;
+            background-color: #1a1a1a;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            margin: 30px auto;
+            width: 80%;
+            border-radius: 10px;
+            animation: fadeIn 2s ease-in-out;
+            transition: background-color 0.5s, color 0.5s;
+        }
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease-in-out;
+        }
+        p {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            animation: fadeIn 2s ease-in-out;
+        }
+        .contact-info {
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        .contact-info a {
+            color: #FF6600;
+            text-decoration: none;
+            padding: 5px 10px;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        .contact-info a:hover {
+            background-color: #FF6600;
+            color: #fff;
+            border-radius: 5px;
+        }
+        .location-info {
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+
+        /* الوضع النهاري */
+        body.day-mode {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .day-mode .container {
+            background-color: #fff;
+            color: #333;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        .day-mode .contact-info a {
+            color: #0066cc;
+        }
+        .day-mode .contact-info a:hover {
+            background-color: #0066cc;
+            color: #fff;
+        }
+
+        /* زر التبديل */
+        .toggle-btn {
+            margin: 20px;
+            padding: 10px 20px;
+            background-color: #FF6600;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .toggle-btn:hover {
+            background-color: #e65c00;
+        }
+
+        /* الأنيميشن */
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="toggle-btn" onclick="toggleMode()">🌙 / ☀️ تبديل الوضع</button>
+
+        <h2>استشارات هندسية ومعلومات عن المالك</h2>
+        <p>نحن نقدم خدمات استشارية في تصميم المنازل، الفلل، والمشاريع المعمارية الكبرى.</p>
+        <p>مالك المشروع: المهندس وسيم النصيري م/ امجد الصبري - بخبرة تفوق 20 عامًا في المجال.</p>
+        
+        <!-- معلومات التواصل -->
+        <div class="contact-info">
+            <p><strong>للتواصل معنا:</strong></p>
+            <p>
+                <a href="tel:+967775504486">الهاتف:00967730444497\ 00967775504486</a>
+                <a href="mailto:info@yemenarc.com">البريد الإلكتروني: info@yemenarc.com</a>
+            </p>
+        </div>
+
+        <!-- معلومات الموقع -->
+        <div class="location-info">
+            <p><strong>موقعنا:</strong></p>
+            <p>شارع الخمسين، صنعاء، اليمن</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleMode() {
+            document.body.classList.toggle("day-mode");
+        }
+    </script>
+</body>
+</html>
